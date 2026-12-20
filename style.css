@@ -1,0 +1,61 @@
+    /* Clean, Perfectly Aligned Bento Video Wall */
+    #videos {
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(255, 201, 40, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 75%, rgba(255, 201, 40, 0.10), transparent 40%),
+        var(--graphite);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+    .video-tile {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0d0e10;
+      border: 1.5px solid rgba(242, 244, 241, 0.12);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+      transition: transform .4s cubic-bezier(.16, 1, .3, 1),
+                  opacity .6s ease,
+                  border-color .3s ease,
+                  box-shadow .35s ease;
+    }
+    .video-tile.in {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .video-tile:hover {
+      transform: translateY(-6px);
+      border-color: var(--yellow);
+      box-shadow: 0 20px 44px rgba(255, 201, 40, 0.2), 0 12px 32px rgba(0, 0, 0, 0.5);
+      z-index: 2;
+    }
+    .video-tile iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    @media (max-width: 960px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+    @media (max-width: 600px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
